@@ -13,6 +13,7 @@ import { SettingsPage } from './components/SettingsPage';
 import { Sidebar } from './components/Sidebar';
 import { TasksPage } from './components/TasksPage';
 import { TopBar } from './components/TopBar';
+import { InteractiveDemo } from './components/demo/InteractiveDemo';
 import type {
   ActivityItem,
   AppPage,
@@ -27,6 +28,12 @@ import type {
 } from './types';
 
 export default function App() {
+  const [viewMode, setViewMode] = useState<'demo' | 'app'>(() =>
+    typeof window !== 'undefined' &&
+    (window.location.search.includes('app=1') || window.location.hash === '#app')
+      ? 'app'
+      : 'demo'
+  );
   const [capabilities, setCapabilities] = useState<SystemCapabilities | null>(null);
   const [user, setUser] = useState<UserProfile | null>(null);
   const [authChecking, setAuthChecking] = useState(true);
@@ -208,6 +215,10 @@ export default function App() {
     };
   }, [notes, tasks, reminders, documents]);
 
+  if (viewMode === 'demo') {
+    return <InteractiveDemo onLaunchApp={() => setViewMode('app')} />;
+  }
+
   if (authChecking) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
@@ -222,7 +233,13 @@ export default function App() {
   }
 
   if (!user) {
-    return <AuthView capabilities={capabilities} onAuthenticated={(u) => setUser(u)} />;
+    return (
+      <AuthView
+        capabilities={capabilities}
+        onAuthenticated={(u) => setUser(u)}
+        onOpenDemo={() => setViewMode('demo')}
+      />
+    );
   }
 
   return (
@@ -236,6 +253,7 @@ export default function App() {
           setUser(null);
           setCurrentPage('dashboard');
         }}
+        onOpenDemo={() => setViewMode('demo')}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         counts={counts}

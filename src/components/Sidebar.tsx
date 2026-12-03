@@ -9,6 +9,7 @@ import {
   FolderLock,
   LayoutDashboard,
   LogOut,
+  PlayCircle,
   Settings,
   X,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ interface SidebarProps {
   onNavigate: (page: AppPage) => void;
   user: UserProfile;
   onLogout: () => void;
+  onOpenDemo?: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
   counts: {
@@ -47,6 +49,7 @@ export function Sidebar({
   onNavigate,
   user,
   onLogout,
+  onOpenDemo,
   mobileOpen,
   onCloseMobile,
   counts,
@@ -135,6 +138,19 @@ export function Sidebar({
       </nav>
 
       <div className="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+        {onOpenDemo && (
+          <button
+            type="button"
+            onClick={() => {
+              onCloseMobile();
+              onOpenDemo();
+            }}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors"
+          >
+            <PlayCircle className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+            <span>Interactive Project Demo</span>
+          </button>
+        )}
         {user.isDemo && (
           <div className="px-3 py-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-xs text-amber-800 dark:text-amber-300">
             Demo Mode · Sample data active

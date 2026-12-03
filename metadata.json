@@ -2,5 +2,7 @@
   "name": "LifeSync Notes",
   "description": "Smart Personal Notes Management System — unified notes, tasks, smart reminders, ProofVault document & expense vault, decision diary, and RecallFlow AI recovery.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

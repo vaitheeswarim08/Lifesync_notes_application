@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, FileText, Lock, ShieldCheck, UserPlus } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, FileText, Lock, PlayCircle, ShieldCheck, UserPlus } from 'lucide-react';
 import { api } from '../lib/api';
 import type { SystemCapabilities, UserProfile } from '../types';
 
 interface AuthViewProps {
   capabilities: SystemCapabilities | null;
   onAuthenticated: (user: UserProfile) => void;
+  onOpenDemo?: () => void;
 }
 
-export function AuthView({ capabilities, onAuthenticated }: AuthViewProps) {
+export function AuthView({ capabilities, onAuthenticated, onOpenDemo }: AuthViewProps) {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -248,6 +249,19 @@ export function AuthView({ capabilities, onAuthenticated }: AuthViewProps) {
               <span>Explore Optional Demo Mode (Sample Data)</span>
               <ArrowRight className="w-4 h-4 text-slate-500" />
             </button>
+            {onOpenDemo && (
+              <button
+                type="button"
+                onClick={onOpenDemo}
+                className="mt-2.5 w-full flex items-center justify-between py-2.5 px-4 rounded-lg border border-blue-200 dark:border-blue-900/70 bg-blue-50/60 dark:bg-blue-950/30 hover:bg-blue-100/70 dark:hover:bg-blue-950/50 text-sm font-medium text-blue-800 dark:text-blue-200 transition-colors"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <PlayCircle className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                  <span>Watch Interactive Project Demo</span>
+                </span>
+                <ArrowRight className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+              </button>
+            )}
           </div>
         </div>
       </div>
